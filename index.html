@@ -2,13 +2,42 @@
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta
       name="description"
-      content="$NoPanic is a Solana community project built around calm execution, strong identity, and long-term vision."/>
-    <title>$NoPanic Token</title>
-    <link rel="icon" type="image/png" sizes="32x32" href="favicon.png"/>
-    <link rel="stylesheet" href="style.css"/>
+      content="NoPanic ($NOPA) is a Solana token built on one idea: a calm mind makes better decisions, in the market and in life."
+    />
+    <title>NoPanic ($NOPA)</title>
+    <!-- tab icon: the logo circle filling the whole icon, in several sizes -->
+    <link rel="icon" href="favicon.ico" sizes="48x48" />
+    <link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32.png" />
+    <link rel="icon" type="image/png" sizes="16x16" href="assets/favicon-16.png" />
+    <link rel="apple-touch-icon" href="assets/apple-touch-icon.png" />
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Geist:wght@300..700&family=JetBrains+Mono:wght@400;500&family=Manrope:wght@500..800&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="css/style.css" />
+
+    <!-- Cookie consent (Google Consent Mode): analytics cookies stay off until the visitor presses Accept.
+         The Google tag below is unchanged. -->
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+      (function () {
+        var choice = null;
+        try { choice = localStorage.getItem("nopa-consent"); } catch (e) {}
+        gtag("consent", "default", {
+          analytics_storage: choice === "granted" ? "granted" : "denied",
+          ad_storage: "denied",
+          ad_user_data: "denied",
+          ad_personalization: "denied"
+        });
+      })();
+    </script>
 
     <!-- Google tag (gtag.js) -->
     <script async src="https://www.googletagmanager.com/gtag/js?id=G-HFJ2ZRGM67"></script>
@@ -23,505 +52,418 @@
 
   </head>
   <body>
-    <div class="page-noise"></div>
-    <div class="space-glow glow-a"></div>
-    <div class="space-glow glow-b"></div>
-    <div class="space-glow glow-c"></div>
-
     <header class="site-header">
-      <div class="container nav-wrap">
-        <a class="brand" href="#top" aria-label="$NoPanic home">
-          <img src="logo.png" alt="$NoPanic logo" class="brand-logo" />
-          <div>
-            <strong>$NoPanic</strong>
-            <span>Calm movement on Solana</span>
-          </div>
+      <div class="wrap header-row">
+        <a class="brand" href="#top" aria-label="NoPanic home">
+          <img src="assets/logo-96.webp" alt="" width="40" height="40" />
+          <span>NoPanic</span>
         </a>
 
-        <nav class="desktop-nav" aria-label="Main navigation">
-          <a href="#about">About</a>
-          <a href="#proof">Proof</a>
-          <a href="#roadmap">Roadmap</a>
-          <a href="#contacts">Contacts</a>
+        <nav class="nav" aria-label="Main">
+          <a href="#idea">Idea</a>
+          <a href="#token">Token</a>
+          <a href="#arena">Arena</a>
+          <a href="#community">Community</a>
         </nav>
 
-        <a class="header-action" href="#buy">Buy $NOPA</a>
+        <!-- scrolls to the contract address on the first screen and highlights it -->
+        <a class="header-buy" href="#buy">Buy $NOPA</a>
 
         <button
-          class="menu-button"
-          id="menuButton"
+          type="button"
+          class="menu-btn"
+          id="menuBtn"
           aria-label="Open menu"
           aria-expanded="false"
+          aria-controls="mobileNav"
         >
           <span></span>
           <span></span>
         </button>
       </div>
 
-      <div class="mobile-nav" id="mobileNav">
-        <a href="#about">About</a>
-        <a href="#proof">Proof</a>
-        <a href="#roadmap">Roadmap</a>
-        <a href="#contacts">Contacts</a>
-        <a href="#buy">Buy $NOPA</a>
-      </div>
+      <nav class="mobile-nav" id="mobileNav" aria-label="Mobile">
+        <div class="wrap">
+          <a href="#idea">Idea</a>
+          <a href="#token">Token</a>
+          <a href="#progress">Where it stands</a>
+          <a href="#arena">Arena</a>
+          <a href="#community">Community</a>
+        </div>
+      </nav>
     </header>
 
     <main id="top">
-      <section class="hero section-hero">
-        <div class="container hero-grid">
-          <div class="hero-content reveal">
-            <div class="status-pill">
-              <span class="pulse-dot"></span>
-              Community • Identity • Momentum
-            </div>
+      <!-- ============ HERO ============ -->
+      <section class="hero">
+        <div class="wrap hero-grid">
+          <div class="hero-copy">
+            <p class="eyebrow">$NOPA&nbsp;&nbsp;·&nbsp;&nbsp;Solana&nbsp;&nbsp;·&nbsp;&nbsp;Pump.fun</p>
 
-            <h1>
-              Stay calm.
-              <span>Built with focus. No Panic.</span>
-            </h1>
+            <h1>A <span class="c-blue">calm</span> mind makes better <span class="c-lime">decisions.</span></h1>
 
-            <p class="hero-lead">
-              $NoPanic is a community-first Solana project with a clear
-              identity, recognizable visuals, and a long-term mindset. We do not
-              rush the signal - just a clear idea, consistent work, and people
-              moving in the same direction.
+            <p class="lead">
+              NoPanic is a Solana token built on one idea: chaos shouldn't run
+              the market, or your life. Keep a clear head, and you'll protect your capital instead of panic-selling into a red candle.
             </p>
 
-            <div class="hero-actions">
-              <a href="#contacts" class="btn btn-primary">Join Community</a>
-              <a href="#about" class="btn btn-ghost">Explore Project</a>
+            <div class="ca" id="buy">
+              <span class="ca-label">Contract address</span>
+              <code id="ca">AokwwEw3aoxzLtGc8vvbycaooThauRFmddeS4naKpump</code>
+              <button type="button" class="ca-copy" data-copy="ca">Copy</button>
             </div>
 
-            <div class="hero-metrics" aria-label="Project focus points">
-              <div>
-                <strong>Community</strong>
-                <p>Drives It. Without people, there is no movement.</p>
+            <p class="buy-hint">Copy the address and paste it into the wallet or trading app you use.</p>
+
+            <div class="actions">
+              <!-- where to buy: trading apps open $NOPA by its address -->
+              <div class="buy-row">
+                <span class="buy-label">Buy on</span>
+                <a class="buy-link" href="https://pump.fun/coin/AokwwEw3aoxzLtGc8vvbycaooThauRFmddeS4naKpump" target="_blank" rel="noopener noreferrer"
+                  >Pump.fun <span aria-hidden="true">↗</span></a
+                >
+                <a class="buy-link" href="https://axiom.trade/meme/F82y2hnhxDzm6aoVSDvtMVT5HrrdxVm73NfHkNeV7UpK?chain=sol" target="_blank" rel="noopener noreferrer"
+                  >Axiom <span aria-hidden="true">↗</span></a
+                >
+                <a class="buy-link" href="https://gmgn.ai/sol/token/AokwwEw3aoxzLtGc8vvbycaooThauRFmddeS4naKpump" target="_blank" rel="noopener noreferrer"
+                  >GMGN <span aria-hidden="true">↗</span></a
+                >
               </div>
-              <div>
-                <strong>Execution Over Talk</strong>
-                <p>We build more than we speak.</p>
-              </div>
-              <div>
-                <strong>Vision Over Hype</strong>
-                <p>We focus on what lasts.</p>
-              </div>
+              <a class="link-arrow" href="#idea">Read the idea <span aria-hidden="true">↓</span></a>
             </div>
           </div>
 
-          <div class="hero-art reveal">
-            <div class="orbit orbit-one"></div>
-            <div class="orbit orbit-two"></div>
-            <img src="logo.png" alt="$NoPanic moon logo" class="main-logo" />
-            <div class="floating-card card-top">
-              <span>Signal</span>
-              <strong>No fear</strong>
+          <!-- The logo as a moon: it fills from a crescent to a full moon -->
+          <svg class="moon" viewBox="0 0 704 704" role="img" aria-label="NoPanic logo" data-glow="blue">
+            <defs>
+              <!-- faint glow around the moon, in the logo colours, fading to nothing -->
+              <radialGradient id="glowA" gradientUnits="userSpaceOnUse" cx="340" cy="340" r="480">
+                <stop class="glow-a" offset="0.68" stop-opacity="0.11" />
+                <stop class="glow-a" offset="0.76" stop-opacity="0.06" />
+                <stop class="glow-a" offset="0.84" stop-opacity="0.028" />
+                <stop class="glow-a" offset="0.92" stop-opacity="0.008" />
+                <stop class="glow-a" offset="1" stop-opacity="0" />
+              </radialGradient>
+              <radialGradient id="glowB" gradientUnits="userSpaceOnUse" cx="364" cy="364" r="480">
+                <stop class="glow-b" offset="0.68" stop-opacity="0.11" />
+                <stop class="glow-b" offset="0.76" stop-opacity="0.06" />
+                <stop class="glow-b" offset="0.84" stop-opacity="0.028" />
+                <stop class="glow-b" offset="0.92" stop-opacity="0.008" />
+                <stop class="glow-b" offset="1" stop-opacity="0" />
+              </radialGradient>
+              <!-- soft rim: the moon fades out at its edge instead of ending in a hard line -->
+              <radialGradient id="rimFade" gradientUnits="userSpaceOnUse" cx="352" cy="352" r="352">
+                <stop offset="0.88" stop-color="#fff" />
+                <stop offset="0.975" stop-color="#000" />
+              </radialGradient>
+              <mask id="rimMask" maskUnits="userSpaceOnUse" x="0" y="0" width="704" height="704">
+                <rect width="704" height="704" fill="url(#rimFade)" />
+              </mask>
+              <filter id="moonSoft" x="-10%" y="-10%" width="120%" height="120%">
+                <feGaussianBlur stdDeviation="9" />
+              </filter>
+              <mask id="moonMask" maskUnits="userSpaceOnUse" x="0" y="0" width="704" height="704">
+                <rect width="704" height="704" fill="#202020" />
+                <path id="moonLit" d="" fill="#fff" filter="url(#moonSoft)" />
+              </mask>
+            </defs>
+            <circle class="moon-glow" cx="352" cy="352" r="500" fill="url(#glowA)" />
+            <circle class="moon-glow" cx="352" cy="352" r="500" fill="url(#glowB)" />
+            <g mask="url(#rimMask)">
+              <circle class="moon-base" cx="352" cy="352" r="352" />
+              <image
+                class="moon-img"
+                href="assets/logo-moon.webp"
+                width="704"
+                height="704"
+                mask="url(#moonMask)"
+              />
+            </g>
+          </svg>
+        </div>
+
+        <div class="wrap">
+          <dl class="stats">
+            <div>
+              <dt>Market cap <span class="live" id="liveDot" hidden></span></dt>
+              <dd id="mcap">…</dd>
             </div>
-            <div class="floating-card card-bottom">
-              <span>Direction</span>
-              <strong>Only action</strong>
+            <div>
+              <dt>Creator holds</dt>
+              <dd id="devShare">~2.5%</dd>
             </div>
-          </div>
+            <div>
+              <dt>Supply</dt>
+              <dd>1,000,000,000</dd>
+            </div>
+            <div>
+              <dt>Mint &amp; freeze</dt>
+              <dd>Revoked</dd>
+            </div>
+          </dl>
         </div>
       </section>
 
-      <section class="ticker" aria-label="Brand ticker">
-        <div class="ticker-track">
-          <span>No Panic</span><span>Community First</span
-          ><span>Calm Execution</span><span>Strong Identity</span>
-          <span>No Panic</span><span>Community First</span
-          ><span>Calm Execution</span><span>Strong Identity</span>
-          <span>No Panic</span><span>Community First</span
-          ><span>Calm Execution</span><span>Strong Identity</span>
-          <span>No Panic</span><span>Community First</span
-          ><span>Calm Execution</span><span>Strong Identity</span>
+      <!-- ============ IDEA ============ -->
+      <section class="section" id="idea">
+        <div class="wrap two-col">
+          <p class="label">Why NoPanic</p>
+          <figure class="quote">
+            <blockquote>
+              <p>
+                NoPanic was created with one simple thought: chaos shouldn't run
+                our world. When your mind is calm, you make better decisions.
+              </p>
+              <p>
+                In trading, that's often the difference between growing your
+                capital and losing it on a panic sell. But NoPanic isn't only a
+                token. It's a way of thinking. Less stress, clearer choices, a calmer life.
+              </p>
+            </blockquote>
+            <figcaption>
+              <img src="assets/logo-96.webp" alt="" width="28" height="28" />
+              Gevorg, creator of NoPanic
+            </figcaption>
+          </figure>
         </div>
       </section>
 
-      <section id="about" class="section">
-        <div class="container split-layout">
-          <div class="section-copy reveal">
-            <span class="section-kicker">About the project</span>
-            <h2>
-              Not just a token. A mood. <br />
-              A signal. A movement.
-            </h2>
-            <p>
-              No Panic is built around a simple idea: when the market becomes
-              emotional, the strongest communities stay calm, focused, and
-              consistent.
-            </p>
-          </div>
-
-          <div class="focus-panel reveal">
-            <div class="panel-line"></div>
-            <p>
-              <strong>Beyond the Market.</strong>
-              This isn’t just about charts. As $NOPA grows, we aim to direct
-              part of its energy toward real-world impact through charitable
-              support. Community strength and market performance will define how
-              far this can go. No rush. Just real impact.
-            </p>
-          </div>
-        </div>
-
-        <div class="container cards-grid">
-          <article class="info-card reveal">
-            <span class="card-number">01</span>
-            <h3>Brand Identity</h3>
-            <p>
-              A memorable name, a strong logo, and a visual universe that can
-              grow across posts, memes, merch, and community culture.
-            </p>
-          </article>
-          <article class="info-card reveal">
-            <span class="card-number">02</span>
-            <h3>Community Energy</h3>
-            <p>
-              The project is built around people. Every supporter, comment,
-              idea, and share strengthens the movement.
-            </p>
-          </article>
-          <article class="info-card reveal">
-            <span class="card-number">03</span>
-            <h3>Real Work</h3>
-            <p>
-              We focus on steady growth, honest communication, and visible
-              effort instead of empty hype or fake noise.
-            </p>
-          </article>
-        </div>
-      </section>
-
-      <section id="proof" class="section proof-section">
-        <div class="container">
-          <div class="section-center reveal">
-            <span class="section-kicker">Proof of Work</span>
-            <h2>Built to feel alive.</h2>
-            <p>
-              This is not a static page.
-              It’s an active project with real movement, structure, and daily attention.
-            </p>
-          </div>
-
-          <div class="proof-grid">
-            <article class="proof-card reveal">
-              <div class="proof-icon">✦</div>
-              <h3>Social Presence</h3>
-              <p>
-                Telegram, Discord, and X are not just links.
-                They are where the community lives and grows.
-              </p>
-            </article>
-            <article class="proof-card reveal">
-              <div class="proof-icon">●</div>
-              <h3>Content Engine</h3>
-              <p>
-                Content is created continuously.
-                Visuals. Ideas. Community activity.
-                Everything works together to maintain momentum.
-              </p>
-            </article>
-            <article class="proof-card reveal">
-              <div class="proof-icon">◆</div>
-              <h3>Long-Term Mindset</h3>
-              <p>
-                Not built for one moment.
-                Built to last, grow, and become recognizable.
-              </p>
-            </article>
-            <article class="proof-card reveal">
-              <div class="proof-icon">↗</div>
-              <h3>Clear Direction</h3>
-              <p>
-                No confusion. No empty promises.
-                Step by step. Calm execution. Visible progress.
-              </p>
-            </article>
-          </div>
-        </div>
-      </section>
-
-      <section class="section statement-section">
-        <div class="container statement-card reveal">
-          <img src="logo.png" alt="$NoPanic logo" />
+      <!-- ============ TOKEN ============ -->
+      <section class="section" id="token">
+        <div class="wrap two-col">
+          <p class="label">The token</p>
           <div>
-            <span class="section-kicker">Core message</span>
-            <h2>When others panic, we build.</h2>
-            <p>
-              No fear. No noise. Just execution, consistency, and community.
-            </p>
+            <h2>The facts about $NOPA, and where to check them.</h2>
+
+            <dl class="facts">
+              <div>
+                <dt>Network</dt>
+                <dd>Solana</dd>
+              </div>
+              <div>
+                <dt>Supply</dt>
+                <dd>1,000,000,000. Nobody can mint more.</dd>
+              </div>
+              <div>
+                <dt>Mint authority</dt>
+                <dd><span class="ok">Revoked</span></dd>
+              </div>
+              <div>
+                <dt>Freeze authority</dt>
+                <dd><span class="ok">Revoked</span>. No wallet can be frozen.</dd>
+              </div>
+              <div>
+                <dt>Metadata</dt>
+                <dd>Locked. Name, ticker and image can't be changed.</dd>
+              </div>
+              <div>
+                <dt>Launch</dt>
+                <dd>Fair launch on Pump.fun. No presale, nothing set aside for a team.</dd>
+              </div>
+              <div>
+                <dt>Creator</dt>
+                <!-- the exact share is filled in live by js/main.js (loadCreatorShare); this text is the fallback -->
+                <dd id="devShareFact" data-suffix="of the supply">About 2.5% of the supply</dd>
+              </div>
+            </dl>
+
+            <div class="verify">
+              <a
+                href="https://solscan.io/token/AokwwEw3aoxzLtGc8vvbycaooThauRFmddeS4naKpump"
+                target="_blank"
+                rel="noopener noreferrer"
+                >Check on Solscan <span aria-hidden="true">↗</span></a
+              >
+              <a
+                href="https://pump.fun/coin/AokwwEw3aoxzLtGc8vvbycaooThauRFmddeS4naKpump"
+                target="_blank"
+                rel="noopener noreferrer"
+                >Pump.fun page <span aria-hidden="true">↗</span></a
+              >
+            </div>
           </div>
         </div>
       </section>
 
-      <section id="roadmap" class="section">
-        <div class="container section-center reveal">
-          <span class="section-kicker">Roadmap</span>
-          <h2>Step by step. No rush.</h2>
-          <p>
-            Each phase is designed to move the project from identity to
-            community, then from community to wider visibility.
-          </p>
-        </div>
+      <!-- ============ NOW / NEXT ============ -->
+      <section class="section" id="progress">
+        <div class="wrap two-col">
+          <p class="label">Where it stands</p>
+          <div>
+            <div class="now-next">
+              <div>
+                <h3>Now</h3>
+                <ul>
+                  <li>$NOPA is live on Pump.fun</li>
+                  <li>This website</li>
+                  <li>NoPanic Arena, playable in the browser</li>
+                  <li>Community on X and Telegram</li>
+                </ul>
+              </div>
+              <div>
+                <h3>Next</h3>
+                <ul>
+                  <li>Complete the Pump.fun bonding curve and move to the open market</li>
+                  <li>New updates for NoPanic Arena</li>
+                  <li>NoPanic Arena on Google Play</li>
+                  <li>Donations to cancer charities, once NoPanic is big enough to make a difference</li>
+                </ul>
+              </div>
+            </div>
 
-        <div class="container roadmap">
-          <article class="roadmap-card reveal">
-            <span>Phase 01</span>
-            <h3>Foundation</h3>
-            <p>
-              Identity, website, social channels, content direction, community
-              base.
-            </p>
-          </article>
-          <article class="roadmap-card reveal">
-            <span>Phase 02</span>
-            <h3>Community Growth</h3>
-            <p>
-              Engagement, contests, organic posts, X, Telegram and Discord
-              activity.
-            </p>
-          </article>
-          <article class="roadmap-card reveal">
-            <span>Phase 03</span>
-            <h3>Market Preparation</h3>
-            <p>
-              Token structure, launch planning, platform readiness, clear
-              communication.
-            </p>
-          </article>
-          <article class="roadmap-card reveal">
-            <span>Phase 04</span>
-            <h3>Launch</h3>
-            <p>
-              Public launch, visibility push, community support, liquidity path.
-            </p>
-          </article>
-          <article class="roadmap-card reveal">
-            <span>Phase 05</span>
-            <h3>Expansion</h3>
-            <p>
-              Stronger content, partnerships, brand assets, broader social
-              presence.
-            </p>
-          </article>
-          <article class="roadmap-card reveal">
-            <span>Phase 06</span>
-            <h3>Dominance</h3>
-            <p>
-              Build lasting recognition. Become a constant presence. Not just
-              visible — unavoidable.
-            </p>
-          </article>
+            <div class="note">
+              <h3>On charity</h3>
+              <p>
+                If NoPanic grows, part of what it earns will go to organizations
+                that help people with cancer. There's no date or fixed sum yet.
+                Every donation will be published with its transaction, so anyone can verify it.
+              </p>
+            </div>
+          </div>
         </div>
       </section>
 
-      <section id="contacts" class="section contact-section">
-        <div class="container section-center reveal">
-          <span class="section-kicker">Contacts</span>
-          <h2>Join the No Panic network.</h2>
-          <p>
-            Follow the project, join the community, and stay close to the
-            movement.
-          </p>
-        </div>
+      <!-- ============ ARENA ============ -->
+      <section class="section" id="arena">
+        <div class="wrap two-col">
+          <p class="label">The game</p>
+          <div class="arena">
+            <div class="arena-head">
+              <img src="assets/arena-icon.webp" alt="NoPanic Arena icon" width="72" height="72" />
+              <h2>NoPanic Arena</h2>
+            </div>
+            <p class="arena-text">
+              An arena game made for the community. Fight your way through different locations against panic, FUD and red candles, and keep your cool. It runs in your browser on a phone or computer, with nothing to download.
+            </p>
+            <a
+              class="btn"
+              href="https://nopanicarena.netlify.app"
+              target="_blank"
+              rel="noopener noreferrer"
+              >Play NoPanic Arena <span aria-hidden="true">↗</span></a
+            >
 
-        <div class="container contact-grid">
-          <a
-            href="https://x.com/no_panic_tok"
-            target="_blank"
-            rel="noopener noreferrer"
-            class="contact-card reveal"
-          >
-            <img src="icon-X.png" alt="X icon" />
-            <strong>X (Twitter)</strong>
-            <!-- <span>Updates and posts</span> -->
-          </a>
-
-          <a
-            href="https://t.me/no_panic_token"
-            target="_blank"
-            rel="noopener noreferrer"
-            class="contact-card reveal"
-          >
-            <img src="icon-TG.png" alt="Telegram icon" />
-            <strong>Telegram</strong>
-            <!-- <span>Main community</span> -->
-          </a>
-
-          <!-- <a href="https://www.tiktok.com/@nopanic_token?is_from_webapp=1&sender_device=pc" target="_blank" rel="noopener noreferrer" class="contact-card reveal">
-          <img src="icon-TikTok.png" alt="TikTok icon" />
-          <strong>TikTok</strong>
-          <span>Short content</span>
-        </a> -->
-
-          <a
-            href="https://discord.gg/V9yKEwXM4r"
-            target="_blank"
-            rel="noopener noreferrer"
-            class="contact-card reveal"
-          >
-            <img src="icon-Discord.png" alt="Discord icon" />
-            <strong>Discord</strong>
-            <!-- <span>Server and roles</span> -->
-          </a>
-
-          <a href="mailto:nopanictoken@gmail.com" class="contact-card reveal">
-            <img src="icon-Email.png" alt="Email icon" />
-            <strong>Email</strong>
-            <!-- <span>Contact and ideas</span> -->
-          </a>
+            <div class="install">
+              <h3>Add it to your phone</h3>
+              <div class="install-grid">
+                <div>
+                  <strong>iPhone</strong>
+                  <p>Open the game in Safari, tap <b>Share</b>, then <b>Add to Home Screen</b>.</p>
+                </div>
+                <div>
+                  <strong>Android</strong>
+                  <p>Open the game in Chrome, tap the <b>⋮</b> menu, then <b>Install app</b>.</p>
+                </div>
+              </div>
+              <p class="muted small">After that, it opens from its own icon in full screen, just like an app.</p>
+            </div>
+          </div>
         </div>
       </section>
 
-  <section id="buy" class="section buy-section">
-    <div class="container buy-card buy-card-live reveal">
-      <span class="section-kicker">Live on Pump.fun</span>
-
-      <h2>$NoPanic is now live.</h2>
-
-      <p>
-        The official $NOPA token has launched on Pump.fun. Use only verified
-        links and always check the contract address before trading.
-      </p>
-
-      <div class="launch-details" aria-label="Official launch details">
-        <div class="detail-row">
-          <span>Network</span>
-          <strong>Solana</strong>
+      <!-- ============ COMMUNITY ============ -->
+      <section class="section" id="community">
+        <div class="wrap two-col">
+          <p class="label">Community</p>
+          <div>
+            <h2>Talk to us.</h2>
+            <ul class="links">
+              <li>
+                <a href="https://x.com/no_panic_tok" target="_blank" rel="noopener noreferrer">
+                  <span class="link-name">X</span>
+                  <span class="link-handle">@no_panic_tok</span>
+                  <span class="link-note">News and updates</span>
+                  <span class="link-go" aria-hidden="true">↗</span>
+                </a>
+              </li>
+              <li>
+                <a href="https://t.me/no_panic_token" target="_blank" rel="noopener noreferrer">
+                  <span class="link-name">Telegram</span>
+                  <span class="link-handle">t.me/no_panic_token</span>
+                  <span class="link-note">Main chat</span>
+                  <span class="link-go" aria-hidden="true">↗</span>
+                </a>
+              </li>
+              <li>
+                <a href="https://discord.gg/V9yKEwXM4r" target="_blank" rel="noopener noreferrer">
+                  <span class="link-name">Discord</span>
+                  <span class="link-handle">discord.gg/V9yKEwXM4r</span>
+                  <span class="link-note">Quieter, but open</span>
+                  <span class="link-go" aria-hidden="true">↗</span>
+                </a>
+              </li>
+              <li>
+                <a href="mailto:nopanictoken@gmail.com">
+                  <span class="link-name">Email</span>
+                  <span class="link-handle">nopanictoken@gmail.com</span>
+                  <span class="link-note">Questions and ideas</span>
+                  <span class="link-go" aria-hidden="true">→</span>
+                </a>
+              </li>
+            </ul>
+          </div>
         </div>
+      </section>
 
-        <div class="detail-row">
-          <span>Platform</span>
-          <strong>Pump.fun</strong>
+      <!-- ============ FINAL ============ -->
+      <section class="final">
+        <div class="wrap final-inner">
+          <img class="final-logo" src="assets/logo-320.webp" alt="NoPanic logo" width="200" height="200" />
+          <h2>No Panic.</h2>
+          <div class="ca ca-center">
+            <span class="ca-label">Contract address</span>
+            <code id="ca2">AokwwEw3aoxzLtGc8vvbycaooThauRFmddeS4naKpump</code>
+            <button type="button" class="ca-copy" data-copy="ca2">Copy</button>
+          </div>
+          <!-- where to buy: trading apps open $NOPA by its address -->
+          <div class="buy-row buy-row-center">
+            <span class="buy-label">Buy on</span>
+            <a class="buy-link" href="https://pump.fun/coin/AokwwEw3aoxzLtGc8vvbycaooThauRFmddeS4naKpump" target="_blank" rel="noopener noreferrer"
+              >Pump.fun <span aria-hidden="true">↗</span></a
+            >
+            <a class="buy-link" href="https://axiom.trade/meme/F82y2hnhxDzm6aoVSDvtMVT5HrrdxVm73NfHkNeV7UpK?chain=sol" target="_blank" rel="noopener noreferrer"
+              >Axiom <span aria-hidden="true">↗</span></a
+            >
+            <a class="buy-link" href="https://gmgn.ai/sol/token/AokwwEw3aoxzLtGc8vvbycaooThauRFmddeS4naKpump" target="_blank" rel="noopener noreferrer"
+              >GMGN <span aria-hidden="true">↗</span></a
+            >
+          </div>
+          <p class="muted small">Always check the contract address before you buy.</p>
         </div>
-
-        <div class="detail-row ca-row">
-          <span>Contract Address</span>
-          <code id="contractAddress">AokwwEw3aoxzLtGc8vvbycaooThauRFmddeS4naKpump</code>
-          <button class="copy-ca" type="button" data-copy-target="contractAddress">
-            Copy CA
-          </button>
-        </div>
-      </div>
-
-      <div class="buy-actions">
-        <a
-          class="btn btn-primary"
-          href="https://pump.fun/coin/AokwwEw3aoxzLtGc8vvbycaooThauRFmddeS4naKpump"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          Buy on Pump.fun
-        </a>
-      </div>
-
-      <p class="launch-note">No fear. Verify first.</p>
-    </div>
-  </section>
-      
+      </section>
     </main>
 
     <footer class="site-footer">
-      <div class="container footer-wrap">
-        <a class="footer-brand" href="#top">
-          <img src="logo.png" alt="$NoPanic logo" />
-          <div>
-            <strong>$NoPanic</strong>
-            <span>No fear. Only action.</span>
-          </div>
-        </a>
-        <p>
-          © 2026 $NoPanic. Built with respect for the community. <br />
-          Gevorg - Creator. All rights reserved.
+      <div class="wrap footer-grid">
+        <div class="footer-brand">
+          <img src="assets/logo-96.webp" alt="" width="32" height="32" />
+          <span>© 2026 NoPanic. Made by GevAni Studio.</span>
+        </div>
+        <p class="disclaimer">
+          $NOPA is a community token. Like any crypto, its price moves up and
+          down, and no returns are promised. Nothing on this site is financial
+          advice.
         </p>
+        <nav class="footer-links" aria-label="Legal">
+          <a href="legal/privacy-policy.html">Privacy policy</a>
+          <button type="button" class="cookie-settings" id="cookieSettings">Cookie settings</button>
+        </nav>
       </div>
     </footer>
 
-    <script>
-      const menuButton = document.getElementById("menuButton");
-      const mobileNav = document.getElementById("mobileNav");
+    <!-- Cookie consent banner -->
+    <div class="consent" id="consent" role="dialog" aria-label="Cookies" hidden>
+      <p>
+        We'd like to use Google Analytics cookies to count visits and see what's
+        useful on the site. Is that okay?
+        <a href="legal/privacy-policy.html#cookies">Privacy policy</a>
+      </p>
+      <div class="consent-actions">
+        <button type="button" class="consent-btn consent-yes" data-consent="granted">Accept</button>
+        <button type="button" class="consent-btn" data-consent="denied">Decline</button>
+      </div>
+    </div>
 
-      menuButton.addEventListener("click", () => {
-        const isOpen = mobileNav.classList.toggle("open");
-        menuButton.classList.toggle("open", isOpen);
-        menuButton.setAttribute("aria-expanded", isOpen ? "true" : "false");
-      });
-
-      mobileNav.querySelectorAll("a").forEach((link) => {
-        link.addEventListener("click", () => {
-          mobileNav.classList.remove("open");
-          menuButton.classList.remove("open");
-          menuButton.setAttribute("aria-expanded", "false");
-        });
-      });
-
-      const revealItems = document.querySelectorAll(".reveal");
-      const observer = new IntersectionObserver(
-        (entries) => {
-          entries.forEach((entry) => {
-            if (entry.isIntersecting) {
-              entry.target.classList.add("visible");
-              observer.unobserve(entry.target);
-            }
-          });
-        },
-        { threshold: 0.14 },
-      );
-
-      revealItems.forEach((item) => observer.observe(item));
-
-
-      document.addEventListener("click", (event) => {
-        const isClickInsideMenu = mobileNav.contains(event.target);
-        const isClickOnButton = menuButton.contains(event.target);
-
-        if (
-          mobileNav.classList.contains("open") &&
-          !isClickInsideMenu &&
-          !isClickOnButton
-        ) {
-          mobileNav.classList.remove("open");
-          menuButton.classList.remove("open");
-          menuButton.setAttribute("aria-expanded", "false");
-        }
-      });
-
-      const copyButtons = document.querySelectorAll("[data-copy-target]");
-
-    copyButtons.forEach((button) => {
-      button.addEventListener("click", async () => {
-        const targetId = button.getAttribute("data-copy-target");
-        const target = document.getElementById(targetId);
-        const value = target?.textContent.trim();
-  
-        if (!value) return;
-  
-        try {
-          await navigator.clipboard.writeText(value);
-        } catch {
-          const textarea = document.createElement("textarea");
-          textarea.value = value;
-          textarea.setAttribute("readonly", "");
-          textarea.style.position = "fixed";
-          textarea.style.opacity = "0";
-          document.body.appendChild(textarea);
-          textarea.select();
-          document.execCommand("copy");
-          textarea.remove();
-        }
-  
-        const originalText = button.textContent;
-        button.textContent = "Copied";
-        button.classList.add("copied");
-  
-        setTimeout(() => {
-          button.textContent = originalText;
-          button.classList.remove("copied");
-        }, 1600);
-      });
-    });
-
-    </script>
+    <script src="js/main.js"></script>
   </body>
 </html>
